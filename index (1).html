@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>SJ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cpath d='M42 46A18 18 0 1 1 42 18 15 15 0 0 0 42 46Z' fill='%23ff8fab'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#000;--card:#0b0b0d;--line:#1d1d21;--text:#f4f2f3;--mute:#8b868c;--rose:#ff8fab;--rose-soft:rgba(255,143,171,.14);--violet:#a99cff;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px 48px}
+body::before{content:"";position:fixed;inset:-20% -20% auto;height:60vh;background:radial-gradient(ellipse at 50% 30%,rgba(255,143,171,.13),transparent 65%);pointer-events:none;animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.45;transform:translateY(20px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+main{position:relative;max-width:460px;margin:0 auto}
+h1,h2,.serif{font-family:ui-serif,"New York","Iowan Old Style",Georgia,serif;font-weight:400}
+header{text-align:center;padding:36px 0 8px}
+header h1{font-size:30px;letter-spacing:.02em}
+#name{background:none;border:0;color:var(--mute);font:inherit;cursor:pointer;letter-spacing:.06em}
+.ring{position:relative;width:min(300px,80vw);margin:20px auto}
+.ring svg{display:block;width:100%;transform:rotate(-90deg)}
+.ring .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px}
+#big{font-size:64px;line-height:1}
+#small{color:var(--mute);margin-top:6px}
+button{font:inherit;color:var(--text);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.primary{display:block;margin:0 auto 28px;background:var(--rose);color:#14060a;border:0;border-radius:99px;padding:13px 28px;font-weight:600;transition:transform .15s}
+.primary:active{transform:scale(.96)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:20px}
+.stat{padding:14px 6px;text-align:center}
+.stat b{display:block;font-size:22px;font-weight:400}
+.stat span{font-size:12px;color:var(--mute)}
+.card{padding:20px 16px;margin-bottom:12px}
+.card h2{font-size:19px;margin-bottom:12px}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.nav h2{margin:0}
+.icon{width:40px;height:40px;border-radius:50%;background:none;border:1px solid var(--line);font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.dow{font-size:11px;color:var(--mute);padding-bottom:4px}
+.day{aspect-ratio:1;border-radius:50%;border:1px solid transparent;background:none;font-size:14px;transition:background .2s,transform .15s}
+.day:active{transform:scale(.88)}
+.day.period{background:var(--rose);color:#14060a;font-weight:700}
+.day.predicted{border:1px dashed var(--rose);color:var(--rose)}
+.day.fertile{background:rgba(169,156,255,.16);color:var(--violet)}
+.day.today{box-shadow:0 0 0 2px var(--text)}
+.day.future{cursor:default}
+.day.future:not(.predicted):not(.fertile){color:#4a474c}
+.legend{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:14px;font-size:12px;color:var(--mute)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.hint{font-size:12px;color:var(--mute);text-align:center;margin-top:10px}
+.range{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{font-size:12px;color:var(--mute)}
+input[type=date],input[type=email],input[type=password]{width:100%;min-width:0;min-height:44px;background:#000;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;-webkit-appearance:none}
+.ghost{background:none;border:1px solid var(--line);border-radius:99px;padding:10px 16px}
+.ghost:hover{border-color:var(--rose)}
+.range .ghost{grid-column:1/-1}
+li{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+li small{display:block;color:var(--mute)}
+li button{background:none;border:0;color:var(--mute);padding:8px}
+li button:hover{color:var(--rose)}
+.empty{color:var(--mute)}
+.note{font-size:12px;color:var(--mute);margin-top:12px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140px);visibility:hidden;width:max-content;max-width:92vw;display:flex;gap:14px;align-items:center;background:#17171a;border:1px solid var(--line);border-radius:99px;padding:11px 20px;transition:.3s}
+#toast.show{transform:translate(-50%,0);visibility:visible}
+#toast button{background:none;border:0;color:var(--rose);font-weight:700}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>SJ</h1>
+    <button id="name" title="Tap to change the name"></button>
+  </header>
+
+  <section class="ring" aria-live="polite">
+    <svg id="ring" viewBox="0 0 200 200" aria-hidden="true"></svg>
+    <div class="center"><div id="big" class="serif"></div><div id="small"></div></div>
+  </section>
+
+  <button class="primary" id="todayBtn"></button>
+
+  <section class="stats">
+    <div class="stat"><b class="serif" id="sCycle"></b><span>avg cycle</span></div>
+    <div class="stat"><b class="serif" id="sLen"></b><span>avg period</span></div>
+    <div class="stat"><b class="serif" id="sNext"></b><span>next expected</span></div>
+  </section>
+
+  <section class="card">
+    <div class="nav">
+      <button class="icon" id="prev" aria-label="Previous month">‹</button>
+      <h2 id="month"></h2>
+      <button class="icon" id="next" aria-label="Next month">›</button>
+    </div>
+    <div class="grid" id="cal"></div>
+    <div class="legend">
+      <span><i style="background:var(--rose)"></i>Period</span>
+      <span><i style="border:1px dashed var(--rose)"></i>Expected</span>
+      <span><i style="background:var(--violet)"></i>Fertile (estimate)</span>
+    </div>
+    <p class="hint">Tap a day to mark it. Tap again to erase.</p>
+  </section>
+
+  <section class="card">
+    <h2>Add past dates</h2>
+    <form class="range" id="form">
+      <label>First day<input type="date" id="from" required></label>
+      <label>Last day<input type="date" id="to" required></label>
+      <button class="ghost">Add period</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>History</h2>
+    <ul id="history"></ul>
+  </section>
+
+  <section class="card" id="cloud" hidden>
+    <h2>Cloud save</h2>
+    <p class="note" id="status" style="margin:0 0 12px"></p>
+    <form class="range" id="login" hidden>
+      <label>Email<input type="email" id="email" autocomplete="username" required></label>
+      <label>Password<input type="password" id="password" autocomplete="current-password" required></label>
+      <button class="ghost">Sign in</button>
+    </form>
+    <div id="signedIn" hidden><button class="ghost" id="signOut">Sign out</button></div>
+  </section>
+
+  <p class="note" style="text-align:center">Expected and fertile days are estimates from past dates. Do not use them for birth control.</p>
+  <p style="text-align:center;margin-top:12px"><button class="ghost" id="wipe">Erase all dates</button></p>
+</main>
+<div id="toast" role="status"><span id="msg"></span><button id="undo">Undo</button></div>
+
+<script>
+// Public by design: the Firestore rules are what protect the data.
+const FIREBASE = {
+  apiKey: "AIzaSyBdkkbFqyfiu0DCLc6SX0hHdcutfhUnmjk",
+  authDomain: "sj-tracker-eb896.firebaseapp.com",
+  projectId: "sj-tracker-eb896",
+  storageBucket: "sj-tracker-eb896.firebasestorage.app",
+  messagingSenderId: "474994783202",
+  appId: "1:474994783202:web:1515e6fe94871376603fbb"
+};
+
+(() => {
+const KEY = 'luna-v1';
+const $ = id => document.getElementById(id);
+// Dates are handled as whole day numbers, so time zones and DST cannot shift them.
+const num = iso => Date.parse(iso + 'T00:00:00Z') / 864e5;
+const iso = n => new Date(n * 864e5).toISOString().slice(0, 10);
+const today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
+const fmt = (n, o = {day:'numeric', month:'short'}) => new Date(n * 864e5).toLocaleDateString(undefined, {...o, timeZone:'UTC'});
+const valid = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(num(s)) && iso(num(s)) === s;
+
+let days = new Set(), name = 'Beboo', linked = '', cloud = null, cloudRef = null, fs = null, auth = null, undoState = null, timer;
+try {
+  const s = JSON.parse(localStorage.getItem(KEY)) || {};
+  days = new Set((s.days || []).filter(valid).map(num));
+  name = s.name || 'Beboo';
+  linked = s.linked || '';
+} catch (e) {}
+let view = new Date(today() * 864e5);
+view.setUTCDate(1);
+
+const data = () => ({name, days:[...days].sort((a, b) => a - b).map(iso)});
+function store() {
+  try { localStorage.setItem(KEY, JSON.stringify({...data(), linked})); }
+  catch (e) { toast('Could not save in this browser', false); }
+}
+const failed = () => { $('status').textContent = 'Cloud sync failed. Check the Firebase rules and your connection.'; };
+function push(values) { fs.setDoc(cloudRef, values, {merge:true}).catch(failed); }
+function save() {
+  store();
+  if (!cloud) return;
+  // Send only what changed, so two devices do not overwrite each other.
+  const added = [...days].filter(d => !cloud.has(d)).map(iso);
+  const removed = [...cloud].filter(d => !days.has(d)).map(iso);
+  cloud = new Set(days);
+  if (added.length) push({days:fs.arrayUnion(...added)});
+  if (removed.length) push({days:fs.arrayRemove(...removed)});
+}
+
+async function startCloud() {
+  if (!FIREBASE) return;
+  $('cloud').hidden = false;
+  try {
+    const url = f => `https://www.gstatic.com/firebasejs/13.5.1/firebase-${f}.js`;
+    const [app, au, store_] = await Promise.all(['app', 'auth', 'firestore'].map(f => import(url(f))));
+    fs = store_;
+    const fb = app.initializeApp(FIREBASE);
+    const db = fs.initializeFirestore(fb, {localCache:fs.persistentLocalCache()});
+    auth = au.getAuth(fb);
+    let stop = null;
+    au.onAuthStateChanged(auth, user => {
+      if (stop) stop();
+      stop = cloud = cloudRef = null;
+      $('login').hidden = !!user;
+      $('signedIn').hidden = !user;
+      $('status').textContent = user ? 'Connecting…' : 'Sign in to keep your dates safe, even if this browser is cleared.';
+      if (!user) return;
+      cloudRef = fs.doc(db, 'users', user.uid);
+      stop = fs.onSnapshot(cloudRef, {includeMetadataChanges:true}, snap => {
+        const remote = snap.data() || {};
+        const fromServer = !snap.metadata.fromCache;
+        // An empty offline cache says nothing about what is in the cloud.
+        if (!snap.exists() && !fromServer) return;
+        const list = new Set((remote.days || []).filter(valid).map(num));
+        if (linked !== user.uid) {
+          if (!fromServer) return;
+          // First sign-in on this device: keep dates from both places.
+          cloud = list;
+          days = new Set([...list, ...days]);
+          name = remote.name || name;
+          linked = user.uid;
+          save();
+          if (!remote.name) push({name});
+        } else {
+          cloud = list;
+          days = new Set(list);
+          name = remote.name || name;
+          store();
+        }
+        $('status').textContent = snap.metadata.hasPendingWrites || !fromServer
+          ? 'Saved on this device. Waiting to reach the cloud.'
+          : 'Backed up to the cloud ✓';
+        render();
+      }, failed);
+    });
+    $('login').onsubmit = async e => {
+      e.preventDefault();
+      try {
+        await au.signInWithEmailAndPassword(auth, $('email').value.trim(), $('password').value);
+        e.target.reset();
+      } catch (err) { toast('Could not sign in. Check email and password', false); }
+    };
+    $('signOut').onclick = async () => {
+      await au.signOut(auth);
+      days = new Set(); linked = ''; undoState = null;
+      store(); render();
+    };
+  } catch (e) { $('status').textContent = 'Cloud sync is unavailable right now. Dates are still saved on this device.'; }
+}
+function toast(text, canUndo = true) {
+  $('msg').textContent = text;
+  $('undo').hidden = !canUndo;
+  $('toast').classList.add('show');
+  clearTimeout(timer);
+  timer = setTimeout(() => $('toast').classList.remove('show'), 5000);
+}
+function change(text, fn) {
+  undoState = new Set(days);
+  fn();
+  toast(text);
+  save();
+  render();
+}
+
+// Marked days up to 2 blank days apart belong to the same period.
+function periods() {
+  const out = [];
+  for (const d of [...days].sort((a, b) => a - b)) {
+    const p = out[out.length - 1];
+    if (p && d - p.end <= 3) { p.end = d; p.days.push(d); }
+    else out.push({start:d, end:d, days:[d]});
+  }
+  return out;
+}
+const avg = a => Math.round(a.reduce((x, y) => x + y, 0) / a.length);
+
+function stats() {
+  const p = periods(), t = today(), last = p[p.length - 1];
+  // Gaps outside 15-60 days are usually missed entries, so they are left out.
+  const gaps = p.slice(1).map((x, i) => x.start - p[i].start).filter(g => g >= 15 && g <= 60).slice(-6);
+  const ongoing = last && t - last.end <= 1;
+  const done = (ongoing ? p.slice(0, -1) : p).slice(-6);
+  const cycle = gaps.length ? avg(gaps) : 28;
+  const len = done.length ? avg(done.map(x => x.end - x.start + 1)) : 5;
+  return {p, t, last, cycle, len, known:gaps.length > 0, ongoing, next:last ? last.start + cycle : null};
+}
+
+function arc(from, to, total, color, width = 10) {
+  const c = 2 * Math.PI * 88, l = Math.max(0, to - from) / total * c;
+  return `<circle cx="100" cy="100" r="88" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-dasharray="${l} ${c - l}" stroke-dashoffset="${-from / total * c}"/>`;
+}
+
+function renderSummary(s) {
+  let svg = '<circle cx="100" cy="100" r="88" fill="none" stroke="#141417" stroke-width="10"/>';
+  let big = '☾', small = 'Mark your first period below';
+  if (s.last) {
+    const dayOfCycle = s.t - s.last.start + 1, left = s.next - s.t, ov = s.cycle - 14;
+    svg += arc(0, s.len, s.cycle, '#ff8fab');
+    svg += arc(Math.max(s.len, ov - 5), ov + 2, s.cycle, '#a99cff', 4);
+    const a = Math.min(dayOfCycle - .5, s.cycle) / s.cycle * 2 * Math.PI;
+    svg += `<circle cx="${100 + 88 * Math.cos(a)}" cy="${100 + 88 * Math.sin(a)}" r="7" fill="#fff" stroke="#000" stroke-width="3"/>`;
+    if (s.t <= s.last.end) { big = dayOfCycle; small = 'day of your period'; }
+    else if (left > 0) { big = left; small = (left === 1 ? 'day' : 'days') + ' until next period'; }
+    else if (left === 0) { big = 'Today'; small = 'period expected'; }
+    else { big = -left; small = (left === -1 ? 'day' : 'days') + ' later than expected'; }
+  }
+  $('ring').innerHTML = svg;
+  $('big').textContent = big;
+  $('big').style.fontSize = String(big).length > 3 ? '46px' : '';
+  $('small').textContent = small;
+  $('sCycle').textContent = s.known ? s.cycle + 'd' : '~28d';
+  $('sLen').textContent = s.last ? s.len + 'd' : '–';
+  $('sNext').textContent = s.next !== null && s.next >= s.t ? fmt(s.next) : '–';
+  $('todayBtn').textContent = days.has(s.t) ? 'Erase today' : s.ongoing ? 'Still on my period today' : 'My period started today';
+}
+
+function renderCalendar(s) {
+  const y = view.getUTCFullYear(), m = view.getUTCMonth();
+  const first = Date.UTC(y, m, 1) / 864e5, count = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  $('month').textContent = fmt(first, {month:'long', year:'numeric'});
+  const expected = new Set(), fertile = new Set();
+  if (s.next !== null) {
+    for (let k = 0; k < 6; k++) {
+      const start = s.next + k * s.cycle;
+      for (let i = 0; i < s.len; i++) expected.add(start + i);
+      for (let i = -19; i <= -13; i++) fertile.add(start + i);
+    }
+  }
+  const cal = $('cal');
+  cal.innerHTML = ['Mo','Tu','We','Th','Fr','Sa','Su'].map(d => `<span class="dow">${d}</span>`).join('');
+  for (let i = (new Date(first * 864e5).getUTCDay() + 6) % 7; i > 0; i--) cal.append(document.createElement('span'));
+  for (let i = 0; i < count; i++) {
+    const n = first + i, b = document.createElement('button');
+    b.textContent = i + 1;
+    b.className = 'day';
+    b.dataset.day = n;
+    if (days.has(n)) b.classList.add('period');
+    else if (expected.has(n) && n >= s.t) b.classList.add('predicted');
+    else if (fertile.has(n) && n >= s.t) b.classList.add('fertile');
+    if (n === s.t) b.classList.add('today');
+    if (n > s.t) b.classList.add('future');
+    b.setAttribute('aria-label', fmt(n, {day:'numeric', month:'long'}) + (days.has(n) ? ', period' : ''));
+    b.setAttribute('aria-pressed', days.has(n));
+    cal.append(b);
+  }
+}
+
+function renderHistory(s) {
+  const list = $('history');
+  list.innerHTML = s.p.length ? '' : '<p class="empty">Nothing recorded yet.</p>';
+  for (let i = s.p.length - 1; i >= 0; i--) {
+    const x = s.p[i], li = document.createElement('li');
+    const long = {day:'numeric', month:'short', year:'numeric'};
+    const n = x.end - x.start + 1;
+    const gap = i ? ` · ${x.start - s.p[i - 1].start} days after previous start` : '';
+    li.innerHTML = `<div>${fmt(x.start, long)}${n > 1 ? ' – ' + fmt(x.end, long) : ''}<small>${n} ${n === 1 ? 'day' : 'days'}${gap}</small></div><button>Erase</button>`;
+    li.querySelector('button').onclick = () => change('Period erased', () => x.days.forEach(d => days.delete(d)));
+    list.append(li);
+  }
+}
+
+function render() {
+  const s = stats();
+  renderSummary(s);
+  renderCalendar(s);
+  renderHistory(s);
+  $('name').textContent = 'hello, ' + name;
+  $('from').max = $('to').max = iso(s.t);
+}
+
+function toggle(n) {
+  if (n > today()) return toast('That day has not happened yet', false);
+  const had = days.has(n);
+  change(`${fmt(n)} ${had ? 'erased' : 'marked'}`, () => had ? days.delete(n) : days.add(n));
+}
+$('cal').onclick = e => { const d = e.target.dataset.day; if (d) toggle(Number(d)); };
+$('todayBtn').onclick = () => toggle(today());
+$('prev').onclick = () => { view.setUTCMonth(view.getUTCMonth() - 1); render(); };
+$('next').onclick = () => { view.setUTCMonth(view.getUTCMonth() + 1); render(); };
+$('undo').onclick = () => {
+  if (!undoState) return;
+  days = undoState; undoState = null;
+  $('toast').classList.remove('show');
+  save(); render();
+};
+$('form').onsubmit = e => {
+  e.preventDefault();
+  const a = num($('from').value), b = num($('to').value);
+  if (b < a) return toast('Last day is before the first day', false);
+  if (b > today()) return toast('Dates cannot be in the future', false);
+  if (b - a > 14) return toast('That is over 15 days. Please check the dates', false);
+  change('Period added', () => { for (let n = a; n <= b; n++) days.add(n); });
+  view = new Date(a * 864e5); view.setUTCDate(1);
+  e.target.reset(); render();
+};
+$('name').onclick = () => {
+  const v = prompt('What should I call you?', name);
+  if (v !== null) { name = v.trim().slice(0, 24) || 'Beboo'; save(); if (cloud) push({name}); render(); }
+};
+$('wipe').onclick = () => {
+  if (confirm(cloud ? 'Erase every recorded date, on this device and in the cloud?' : 'Erase every recorded date?')) change('All dates erased', () => days.clear());
+};
+document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+render();
+startCloud();
+})();
+</script>
+</body>
+</html>
